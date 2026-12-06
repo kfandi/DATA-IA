@@ -1,0 +1,273 @@
+:root {
+  --bg:#0b1020;
+  --card:#141b30;
+  --ink:#eef2ff;
+  --muted:#a3aecb;
+  --a:#5eead4;
+  --b:#a78bfa;
+  --line:#263050
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0
+}
+
+html {
+  scroll-behavior:smooth
+}
+
+body {
+  font-family:'Inter',system-ui,sans-serif;
+  background:radial-gradient(900px 500px at 85% -5%,#2a1f5c,transparent),radial-gradient(700px 400px at 0 10%,#0d3b4a,transparent),var(--bg);
+  color:var(--ink);
+  line-height:1.7
+}
+
+.wrap {
+  max-width:1000px;
+  margin:auto;
+  padding:0 20px
+}
+
+nav {
+  position:sticky;
+  top:0;
+  background:rgba(11,16,32,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  z-index:2
+}
+
+nav .wrap {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  align-items:center;
+  padding-top:12px;
+  padding-bottom:12px
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.9rem
+}
+
+nav a:hover {
+  color:var(--a)
+}
+
+button {
+  margin-left:auto;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:20px;
+  padding:4px 14px;
+  cursor:pointer;
+  font:inherit
+}
+
+header {
+  padding:96px 0 72px;
+  text-align:center
+}
+
+h1,h2,h3 {
+  font-family:'Space Grotesk',system-ui,sans-serif
+}
+
+h1 {
+  font-size:clamp(2.6rem,10vw,5.5rem);
+  line-height:1.05;
+  background:linear-gradient(90deg,var(--a),var(--b));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent
+}
+
+h2 {
+  font-size:1.9rem;
+  margin-bottom:28px
+}
+
+h2::after {
+  content:"";
+  display:block;
+  width:48px;
+  height:4px;
+  border-radius:4px;
+  background:linear-gradient(90deg,var(--a),var(--b));
+  margin-top:6px
+}
+
+h3 {
+  font-size:1.15rem;
+  line-height:1.4
+}
+
+.role {
+  font-weight:600;
+  margin:18px 0;
+  font-size:1.1rem
+}
+
+.lead {
+  max-width:680px;
+  margin:10px auto;
+  color:var(--muted)
+}
+
+.lead strong {
+  color:var(--a)
+}
+
+.btns {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:30px
+}
+
+.btn {
+  padding:11px 26px;
+  border-radius:40px;
+  border:1px solid var(--b);
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:600
+}
+
+.btn.full {
+  border-color:transparent;
+  background:linear-gradient(90deg,var(--a),var(--b));
+  color:#0b1020
+}
+
+section {
+  padding:56px 0;
+  scroll-margin-top:60px
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px;
+  margin-bottom:18px;
+  transition:transform .2s,border-color .2s
+}
+
+.card:hover {
+  transform:translateY(-4px);
+  border-color:var(--a)
+}
+
+#experience .card {
+  margin-left:28px;
+  position:relative
+}
+
+#experience .card::before {
+  content:"";
+  position:absolute;
+  left:-28px;
+  top:32px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--a);
+  box-shadow:0 0 14px var(--a)
+}
+
+#experience .card::after {
+  content:"";
+  position:absolute;
+  left:-23px;
+  top:48px;
+  bottom:-45px;
+  width:2px;
+  background:var(--line)
+}
+
+#experience .card:last-child::after {
+  display:none
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px
+}
+
+.grid .card {
+  margin:0
+}
+
+.meta {
+  color:var(--b);
+  font-size:.88rem;
+  margin-bottom:10px
+}
+
+ul {
+  padding-left:18px;
+  color:var(--muted)
+}
+
+.card p:not(.meta) {
+  color:var(--muted)
+}
+
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px
+}
+
+.tags span {
+  border:1px solid var(--line);
+  background:#0f1628;
+  color:var(--a);
+  border-radius:20px;
+  padding:2px 12px;
+  font-size:.8rem
+}
+
+#contact {
+  text-align:center
+}
+
+#contact h2::after {
+  margin-inline:auto
+}
+
+a {
+  color:var(--a)
+}
+
+footer {
+  padding:28px 0;
+  color:var(--muted);
+  font-size:.85rem;
+  border-top:1px solid var(--line);
+  text-align:center
+}
+
+html[lang=fr] [data-l=en],html[lang=en] [data-l=fr] {
+  display:none
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+  scroll-behavior:auto
+}
+.card {
+  transition:none
+}
+
+}
